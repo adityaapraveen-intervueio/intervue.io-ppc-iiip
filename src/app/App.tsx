@@ -435,19 +435,7 @@ function HubSpotForm() {
   useEffect(() => {
     if (formCreated.current) return; // prevent duplicate creation
 
-    if (!document.querySelector('link[href="https://assets.calendly.com/assets/external/widget.css"]')) {
-      const link = document.createElement('link');
-      link.href = 'https://assets.calendly.com/assets/external/widget.css';
-      link.rel = 'stylesheet';
-      document.head.appendChild(link);
-    }
-    if (!document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]')) {
-      const script = document.createElement('script');
-      script.src = 'https://assets.calendly.com/assets/external/widget.js';
-      script.type = 'text/javascript';
-      script.async = true;
-      document.head.appendChild(script);
-    }
+   
 
     const createForm = () => {
       if (!(window as any).hbspt || !hubspotContainerRef.current) return;
@@ -465,9 +453,8 @@ function HubSpotForm() {
         },
         onFormSubmitted: function ($form: any, data: any) {
           console.log("HubSpot form submission confirmed", data);
-          if ((window as any).Calendly) {
-            (window as any).Calendly.initPopupWidget({ url: 'https://calendly.com/meeting-with-rahul/ats-is-dead' });
-          }
+          // Tell the Webflow parent to open Calendly
+          window.parent.postMessage({ type: 'openCalendly' }, '*');
         },
       });
     };
